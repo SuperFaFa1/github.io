@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Edition 2</title>
+<style>
+  body { font-family: Georgia, serif; background: #fdfaf4; color: #333; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+  p { max-width: 28em; padding: 1em; text-align: center; line-height: 1.5; }
+</style>
+</head>
+<body>
+<p id="msg">Loading…</p>
+<noscript><p>This study needs JavaScript. Please enable it and reload the page.</p></noscript>
+<script>
+(function () {
+  var KEY = 'edition2_group';
+  var pages = ['g1.html', 'g2.html'];
+  var i = null;
+  try {
+    var saved = window.localStorage.getItem(KEY);
+    if (saved === '0' || saved === '1') i = parseInt(saved, 10);
+  } catch (e) {}
+  if (i === null) {
+    if (window.crypto && window.crypto.getRandomValues) {
+      i = window.crypto.getRandomValues(new Uint8Array(1))[0] & 1;
+    } else {
+      i = Math.random() < 0.5 ? 0 : 1;
+    }
+    try { window.localStorage.setItem(KEY, String(i)); } catch (e) {}
+  }
+  window.location.replace(pages[i]);
+})();
+</script>
+</body>
+</html>
